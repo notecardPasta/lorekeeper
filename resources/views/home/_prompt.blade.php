@@ -75,7 +75,7 @@
 <script>
     $(document).ready(function() {
         @if (!empty($submission->data['reward_choice']))
-            $('[data-choice=' + {{ $submission->data['reward_choice'] }} + ']').toggleClass('alert-info');
+            $('[data-choice=' + {{ $submission->data['reward_choice'] }} + ']').toggleClass('border-success bg-light');
             $('#rewardChoice').val({{ $submission->data['reward_choice'] }});
         @endif
         //NOTE: can change maxitems down here to allow multiple laterrrr
@@ -86,16 +86,19 @@
         $('.choice-box').on('click', function(e) {
             $('.selected-choice').text('');
             $(this).find('.selected-choice').text('( Chosen! )');
-            $('.choice-box').removeClass('alert-info');
-            if (!$(this).hasClass('alert-info')) {
-                $(this).toggleClass('alert-info');
+            $('.choice-box').addClass('world-entry-search');
+            $('.choice-box').removeClass('border-success bg-light ');
+            if (!$(this).hasClass('border-success bg-light ')) {
+                $(this).toggleClass('border-success bg-light ');
+                $(this).removeClass('world-entry-search');
             }
             var choice = $(this).data("choice");
             $('#rewardChoice').val(choice);
         });
         $('#clearChoice').on('click', function(e) {
             e.preventDefault();
-            $('.choice-box').removeClass('alert-info');
+            $('.choice-box').removeClass('world-entry-search');
+            $('.choice-box').removeClass('border-success bg-light ');
             $('#rewardChoice').val('');
         });
     });
