@@ -164,7 +164,7 @@
                 loadModal("{{ url('admin/data/prompts/delete') }}/{{ $prompt->id }}", 'Delete Prompt');
             });
 
-             $('.initial.category-select').selectize();
+            $('.initial.category-select').selectize();
 
             $('#add-item-category').on('click', function(e) {
                 e.preventDefault();
@@ -174,7 +174,7 @@
             $('.remove-item-category').on('click', function(e) {
                 e.preventDefault();
                 removeCategoryRow($(this));
-                     })
+            })
 
             function addCategoryRow() {
                 var $clone = $('.item-category-row').clone();
@@ -194,6 +194,5 @@
             }
 
         });
-        
     </script>
 @endsection

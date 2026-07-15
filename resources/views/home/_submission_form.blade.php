@@ -75,7 +75,7 @@
         @if ($isClaim)
             @include('widgets._loot_select', ['loots' => $submission->id ? $submission->rewards : $loots ?? null, 'showLootTables' => false, 'showRaffles' => true])
         @else
-            @include('widgets._loot_select', ['loots' => $submission->id ? $submission->rewards : $loots ?? null, 'showLootTables' => false, 'showRaffles' => false])    
+            @include('widgets._loot_select', ['loots' => $submission->id ? $submission->rewards : $loots ?? null, 'showLootTables' => false, 'showRaffles' => false])
         @endif
 
         @if (!$isClaim)
@@ -124,7 +124,7 @@
     </div>
     <div class="card-body">
 
-          <div id="limitSelect"></div>
+        <div id="limitSelect"></div>
 
         <p>If your {{ $isClaim ? 'claim' : 'submission' }} consumes items, attach them here. Otherwise, this section can be left blank. These items will be removed from your inventory but refunded if your {{ $isClaim ? 'claim' : 'submission' }} is
             rejected.</p>
