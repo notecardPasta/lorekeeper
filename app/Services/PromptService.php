@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Prompt\Prompt;
 use App\Models\Prompt\PromptCategory;
+use App\Models\Prompt\PromptItemCategory;
 use App\Models\Prompt\PromptReward;
 use App\Models\Submission\Submission;
 use Illuminate\Support\Arr;
@@ -267,6 +268,7 @@ class PromptService extends Service {
             }
 
             $this->populateRewards(Arr::only($data, ['rewardable_type', 'rewardable_id', 'quantity']), $prompt);
+            $this->populatePromptItemCategories(Arr::only($data, ['item_category_id']), $prompt);
 
             return $this->commitReturn($prompt);
         } catch (\Exception $e) {
@@ -386,6 +388,26 @@ class PromptService extends Service {
                     'rewardable_type' => $type,
                     'rewardable_id'   => $data['rewardable_id'][$key],
                     'quantity'        => $data['quantity'][$key],
+                ]);
+            }
+        }
+    }
+
+    /**
+     * Processes user input for creating/updating prompt items.
+     *
+     * @param array  $data
+     * @param Prompt $prompt
+     */
+    private function populatePromptItemCategories($data, $prompt) {
+        // Clear the old categories...
+        $prompt->itemCategories()->delete();
+
+        if (isset($data['item_category_id'])) {
+            foreach ($data['item_category_id'] as $item) {
+                PromptItemCategory::create([
+                    'prompt_id'                => $prompt->id,
+                    'item_category_id'         => $item,
                 ]);
             }
         }

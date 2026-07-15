@@ -174,6 +174,26 @@ class SubmissionController extends Controller {
     }
 
     /**
+     * Shows inventory widget with limited item selection.
+     *
+     * @param int $id
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function getPromptInventory($id) {
+        $prompt = Prompt::active()->where('id', $id)->first();
+        if (count($prompt->itemCategories)) {
+            $categories = $prompt->itemCategories;
+        } else {
+            $categories = null;
+        }
+
+        return view('home._prompt_inventory', [
+            'categories' => $categories,
+        ]);
+    }
+
+    /**
      * Creates a new submission.
      *
      * @param App\Services\SubmissionManager $service

@@ -114,11 +114,32 @@
     <p>You can add loot tables containing any kind of currencies (both user- and character-attached), but be sure to keep track of which are being distributed! Character-only currencies cannot be given to users.</p>
     @include('widgets._loot_select', ['loots' => $prompt->rewards, 'showLootTables' => true, 'showRaffles' => true])
 
+    <h3>Attachable Item Categories</h3>
+    <p>Item categories that can be attached to the prompt. Prompts with categories selected will only have these categories appear in as attachable items.</p>
+    <div class="form-group">
+        <div><a href="#" class="btn btn-primary mb-2" id="add-item-category">Add Item Category</a></div>
+        <div id="categoryList">
+            {{-- Add in the ones that currently exist --}}
+            @if ($prompt->itemCategories)
+                @foreach ($prompt->itemCategories as $category)
+                    <div class="mb-2 d-flex">
+                        {!! Form::select('item_category_id[]', $itemCategories, $category->item_category_id, ['class' => 'form-control mr-2 initial category-select', 'placeholder' => 'Select Item Category']) !!}
+                        <a href="#" class="remove-item-category btn btn-danger mb-2">×</a>
+                    </div>
+                @endforeach
+            @endif
+        </div>
+    </div>
     <div class="text-right">
         {!! Form::submit($prompt->id ? 'Edit' : 'Create', ['class' => 'btn btn-primary']) !!}
     </div>
 
     {!! Form::close() !!}
+
+    <div class="item-category-row hide mb-2">
+        {!! Form::select('item_category_id[]', $itemCategories, null, ['class' => 'form-control mr-2  item-category-select', 'placeholder' => 'Select Item Category']) !!}
+        <a href="#" class="remove-item-category btn btn-danger mb-2">×</a>
+    </div>
 
     @include('widgets._loot_select_row', ['showLootTables' => true, 'showRaffles' => true])
 
@@ -142,6 +163,37 @@
                 e.preventDefault();
                 loadModal("{{ url('admin/data/prompts/delete') }}/{{ $prompt->id }}", 'Delete Prompt');
             });
+
+             $('.initial.category-select').selectize();
+
+            $('#add-item-category').on('click', function(e) {
+                e.preventDefault();
+                addCategoryRow();
+            });
+
+            $('.remove-item-category').on('click', function(e) {
+                e.preventDefault();
+                removeCategoryRow($(this));
+                     })
+
+            function addCategoryRow() {
+                var $clone = $('.item-category-row').clone();
+                $('#categoryList').append($clone);
+                $clone.removeClass('hide item-category-row');
+                $clone.addClass('d-flex');
+                $clone.find('.remove-item-category').on('click', function(e) {
+                    e.preventDefault();
+                    removeCategoryRow($(this));
+                })
+                $clone.find('.item-category-select').selectize();
+
+            }
+
+            function removeCategoryRow($trigger) {
+                $trigger.parent().remove();
+            }
+
         });
+        
     </script>
 @endsection

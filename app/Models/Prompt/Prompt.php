@@ -82,6 +82,13 @@ class Prompt extends Model {
         return $this->hasMany(PromptReward::class, 'prompt_id');
     }
 
+    /**
+     * Get the items that can be attached to this prompt.
+     */
+    public function itemCategories() {
+        return $this->hasMany(PromptItemCategory::class, 'prompt_id');
+    }
+
     /**********************************************************************************************
 
         SCOPES

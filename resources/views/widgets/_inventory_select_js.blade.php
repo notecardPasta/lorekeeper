@@ -46,9 +46,13 @@
         function refreshFilter() {
             var display = $userItemCategory.val();
             var itemId = $itemIdFilter.val();
-            $('.user-item').addClass('hide');
-            $('.user-item.category-' + display + '.item-' + (itemId ? itemId : 'all')).removeClass('hide');
+            $('.user-item').addClass('hide');           
+            $('.user-item.category-' + display + '.item-' + (itemId ? itemId : 'all')).removeClass('hide');            
             $('#toggle-checks').prop('checked', false);
+           
+            if (typeof categoryHide == 'function') { 
+  categoryHide();
+}
         }
 
         function selectVisible() {

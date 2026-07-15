@@ -63,6 +63,7 @@
                 </div>
             </div>
         </div>
+  
     @endif
 @endsection
 
@@ -95,10 +96,12 @@
                 @if (!$isClaim)
                     var $prompt = $('#prompt');
                     var $rewards = $('#rewards');
+                    var $limitSelect = $('#limitSelect');                    
 
                     $prompt.selectize();
                     $prompt.on('change', function(e) {
                         $rewards.load('{{ url('submissions/new/prompt') }}/' + $(this).val());
+                        $limitSelect.load('{{ url('submissions/inventory/prompt') }}/' + $(this).val());                        
                     });
                 @endif
 
