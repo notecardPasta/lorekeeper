@@ -47,5 +47,9 @@
             {!! Form::label('purchase_limit[' . $key . ']', 'User Purchase Limit') !!} {!! add_help('This is the maximum amount of this item a user can purchase from this shop. Set to 0 to allow infinite purchases.') !!}
             {!! Form::text('purchase_limit[' . $key . ']', $stock ? $stock->purchase_limit : 0, ['class' => 'form-control stock-field', 'data-name' => 'purchase_limit']) !!}
         </div>
+    <div>
+        {!! Form::label('flavortext[' . $key . ']', 'Flavortext (Optional)') !!} {!! add_help('Flavortext that can be unique per shop, such as commentary from the shopkeeper or store-specific information.') !!}
+        {!! Form::text('flavortext[' . $key . ']', $stock ? $stock->flavortext : null, ['class' => 'form-control']) !!}
+    </div>        
     </div>
 </div>

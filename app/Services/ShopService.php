@@ -138,6 +138,7 @@ class ShopService extends Service {
                         'is_limited_stock'      => isset($data['is_limited_stock'][$key]),
                         'quantity'              => isset($data['is_limited_stock'][$key]) ? $data['quantity'][$key] : 0,
                         'purchase_limit'        => $data['purchase_limit'][$key],
+                        'flavortext'            => $data['flavortext'][$key],
                     ]);
                 }
             } else {
