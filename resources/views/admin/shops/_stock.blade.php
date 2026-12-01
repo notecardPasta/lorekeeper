@@ -49,7 +49,7 @@
         </div>
         <div>
             {!! Form::label('flavortext[' . $key . ']', 'Flavortext (Optional)') !!} {!! add_help('Flavortext that can be unique per shop, such as commentary from the shopkeeper or store-specific information.') !!}
-            {!! Form::text('flavortext[' . $key . ']', $stock ? $stock->flavortext : null, ['class' => 'form-control']) !!}
+            {!! Form::text('flavortext[' . $key . ']', $stock ? $stock->flavortext : '', ['class' => 'form-control']) !!}
         </div>
     </div>
 </div>
